@@ -19,7 +19,7 @@ public class Produto {
 	@Column(nullable = false) 
 	private double preco;
 	
-	@Column(nullable = false)
+	@Column(nullable = false, unique = true)
 	private Integer codigo;
 	
 	@Column(nullable = false)

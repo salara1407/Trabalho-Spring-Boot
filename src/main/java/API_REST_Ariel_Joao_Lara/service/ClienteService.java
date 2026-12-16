@@ -24,8 +24,7 @@ public class ClienteService {
     }
 
     public Cliente buscarPorId(Integer id) {
-        return cliente.findById(id)
-                .orElseThrow(() -> new RuntimeException("Cliente não encontrado"));
+        return cliente.findById(id).orElseThrow(() -> new RuntimeException("Cliente não encontrado"));
     }
 
     public Cliente buscarPorTelefone(String telefone) {

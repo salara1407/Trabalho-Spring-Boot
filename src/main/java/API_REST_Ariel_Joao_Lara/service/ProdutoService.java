@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import API_REST_Ariel_Joao_Lara.model.Cliente;
 import API_REST_Ariel_Joao_Lara.model.Produto;
 import API_REST_Ariel_Joao_Lara.model.StatusProdutoEnum;
 import API_REST_Ariel_Joao_Lara.repository.ProdutoRepository;
@@ -55,6 +56,9 @@ public class ProdutoService {
 		return produto.findByCodigo(codigo).orElse(null);
 	}
 
+	public Produto buscarPorId(Integer id) {
+        return produto.findById(id).orElseThrow(() -> new RuntimeException("Produto não encontrado"));
+    }
 	/// REMOVER
 		public void removerProduto(Integer codigo) {
 			Produto produtoBuscado = buscarPorCodigo(codigo);
