@@ -1,5 +1,5 @@
 package API_REST_Ariel_Joao_Lara.service;
-
+//https://github.com/salara1407/Trabalho-Spring-Boot.git
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -60,21 +60,18 @@ public class ProdutoService {
         return produto.findById(id).orElseThrow(() -> new RuntimeException("Produto não encontrado"));
     }
 	/// REMOVER
-		public void removerProduto(Integer codigo) {
-			Produto produtoBuscado = buscarPorCodigo(codigo);
+		public void removerProduto(Integer id) {
+			Produto produtoBuscado = buscarPorId(id);
 			if (produtoBuscado == null) {
-				throw new RuntimeException("Produto não encontrado com o código: " + codigo);
+				throw new RuntimeException("Produto não encontrado com o código: " + id);
 			}
 			produto.delete(produtoBuscado);
 		}
 
 	/// EDITAR
-	public Produto editarProduto(Integer codigo, Produto produtoAtualizado) {
-		Produto produtoEditado = buscarPorCodigo(codigo);
+	public Produto editarProduto(Integer id, Produto produtoAtualizado) {
+		Produto produtoEditado = buscarPorId(id);
 
-		if (produtoEditado == null) {
-			throw new RuntimeException("Produto não encontrado com o código: " + codigo);
-		}
 		if (produtoAtualizado.getPreco() <= 0) {
 			throw new IllegalArgumentException("Valor inválido");
 		}
